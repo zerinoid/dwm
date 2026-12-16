@@ -114,6 +114,15 @@ static const Layout layouts[] = {
 /* commands */
 static const char *termcmd[] = { TERMINAL, NULL };
 
+/* toggle the touchpad on and off */
+static const char *touchpadcmd[] = { 
+    "/bin/sh", "-c", 
+    "id=$(xinput list --id-only 'Elan Touchpad'); "
+    "state=$(xinput list-props \"$id\" | grep 'Device Enabled' | awk '{print $4}'); "
+    "if [ \"$state\" -eq 1 ]; then xinput disable \"$id\"; else xinput enable \"$id\"; fi", 
+    NULL 
+};
+
 /*
  * Xresources preferences to load at startup
  */
@@ -306,6 +315,7 @@ static const Key keys[] = {
 	{ 0,                            XF86XK_MyComputer,        spawn,   { .v = (const char*[]){ TERMINAL, "-e", "lfub", "/", NULL } } },
 	/* { 0,                         XF86XK_Battery,           spawn,   SHCMD("") }, */
 	{ 0,                            XF86XK_Launch1,           spawn,   { .v = (const char*[]){ "xset", "dpms", "force", "off", NULL } } },
+	{ 0,                            XF86XK_WebCam,            spawn,   { .v = touchpadcmd } },
 	{ 0,                            XF86XK_TouchpadToggle,    spawn,   SHCMD("(synclient | grep 'TouchpadOff.*1' && synclient TouchpadOff=0) || synclient TouchpadOff=1") },
 	{ 0,                            XF86XK_TouchpadOff,       spawn,   { .v = (const char*[]){ "synclient", "TouchpadOff=1", NULL } } },
 	{ 0,                            XF86XK_TouchpadOn,        spawn,   { .v = (const char*[]){ "synclient", "TouchpadOff=0", NULL } } },
